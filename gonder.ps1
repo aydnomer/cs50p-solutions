@@ -1,7 +1,8 @@
 param([Parameter(Mandatory=$true)][string]$problem)
 # git writes progress to stderr; keep 'Continue' so it is not treated as a fatal error
 $ErrorActionPreference = 'Continue'
-$src = Join-Path $PSScriptRoot "$problem.py"
+$src = Get-ChildItem -Path $PSScriptRoot -Recurse -Filter "$problem.py" -File | Select-Object -First 1 -ExpandProperty FullName
+if (-not $src) { $src = Join-Path $PSScriptRoot "$problem.py" }
 if (-not (Test-Path $src)) { Write-Host "HATA: $problem.py bulunamadi. Once dosyayi kaydet (Ctrl+S)." -ForegroundColor Red; exit 1 }
 $url = 'https://github.com/me50/aydnomer.git'
 $branch = "cs50/problems/2022/python/$problem"

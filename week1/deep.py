@@ -4,7 +4,7 @@ cevap=cevap.lower().strip()
 
 match cevap:
     case "42" | "forty-two" | "forty two":
-        print("yes")
+        print("Yes")
     case _:
-        print("no")
+        print("No")
 
